@@ -69,3 +69,7 @@ build-report <スキャンPDF>
 | `build-report.sh` | コンパイルとスキャンの結合 |
 
 動作確認は `nix flake check` で行う。
+
+## ライセンス
+
+[MIT License](LICENSE)
