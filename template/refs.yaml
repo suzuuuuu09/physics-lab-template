@@ -1,0 +1,20 @@
+# 本文では @キー名 で引用する。引用した文献だけが参考文献に載る。
+example-web:
+  type: Web
+  title: "ページ名"
+  parent:
+    title: "サイト名"
+  author:
+    name: "運営組織"
+  url:
+    value: "https://example.com/"
+    date: 2026-01-01
+
+example-book:
+  type: Book
+  title: "書名"
+  author:
+    name: "著者名"
+  publisher: "出版社"
+  date: 2026
+  page-range: 1

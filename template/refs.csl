@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="ja-JP">
+
+  <info>
+    <title>Japanese Report References</title>
+    <id>urn:uuid:4bc15bb4-c8c9-42b1-954b-1679cd02d2f8</id>
+    <updated>2026-10-24T00:00:00+09:00</updated>
+  </info>
+
+  <!-- 著者名（なければ編者名） -->
+  <macro name="creator">
+    <choose>
+      <if variable="author">
+        <names variable="author">
+          <name delimiter="、"/>
+        </names>
+      </if>
+      <else-if variable="editor">
+        <group delimiter="">
+          <names variable="editor">
+            <name delimiter="、"/>
+          </names>
+          <text value="編"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- 本文中の引用番号 -->
+  <citation>
+    <layout delimiter="">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+    </layout>
+  </citation>
+
+  <!-- 参考文献一覧 -->
+  <bibliography second-field-align="flush"
+                entry-spacing="1">
+    <layout>
+      <text variable="citation-number"
+            prefix="[" suffix="]"/>
+
+      <group prefix="　">
+        <choose>
+          <!-- Webサイト -->
+          <if variable="URL">
+            <group delimiter="，">
+              <group delimiter="">
+                <text macro="creator"/>
+                <text variable="title"
+                      prefix="「" suffix="」"/>
+                <text variable="container-title"
+                      prefix="『" suffix="』"/>
+              </group>
+              <group delimiter="">
+                <text variable="publisher"/>
+                <date variable="issued"
+                      prefix="（" suffix="）">
+                  <date-part name="year"/>
+                </date>
+              </group>
+              <text variable="URL"/>
+            </group>
+
+            <date variable="accessed"
+                  prefix="（" suffix="閲覧）">
+              <date-part name="year" suffix="年"/>
+              <date-part name="month" form="numeric"
+                         suffix="月"/>
+              <date-part name="day" suffix="日"/>
+            </date>
+          </if>
+
+          <!-- 書籍 -->
+          <else-if type="book">
+            <group delimiter="">
+              <text macro="creator"/>
+              <text variable="title"
+                    prefix="『" suffix="』"/>
+              <group delimiter="">
+                <text variable="publisher"/>
+                <date variable="issued"
+                      prefix="（" suffix="）">
+                  <date-part name="year"/>
+                </date>
+              </group>
+              <text variable="page"
+                    prefix="，p."/>
+            </group>
+          </else-if>
+
+          <!-- 記事 -->
+          <else>
+            <group delimiter="">
+              <text macro="creator"/>
+              <text variable="title"
+                    prefix="「" suffix="」"/>
+              <group delimiter="">
+                <text variable="publisher"/>
+                <date variable="issued"
+                      prefix="（" suffix="）">
+                  <date-part name="year"/>
+                </date>
+              </group>
+            </group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
