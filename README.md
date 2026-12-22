@@ -59,6 +59,14 @@ build-report <スキャンPDF>
 - スキャンを `pdf/T3.pdf` に置いておけば、引数は省略できる。
 - 末尾に番号を付けると、そのバージョンを上書きする（例: `build-report <スキャンPDF> 2`）。
 
+## エージェント用スキル
+
+レポートの準備から提出版の作成までの手順を、[Agent Skill](skills/physics-lab-report/SKILL.md) として用意している。レポートを置くディレクトリで次を実行すると入る。
+
+```bash
+npx skills add suzuuuuu09/physics-lab-template
+```
+
 ## 構成
 
 | ファイル | 内容 |
@@ -67,6 +75,7 @@ build-report <スキャンPDF>
 | `template/refs.yaml` | 参考文献データ |
 | `template/refs.csl` | 参考文献の書式 |
 | `build-report.sh` | コンパイルとスキャンの結合 |
+| `skills/` | エージェント用スキル |
 
 動作確認は `nix flake check` で行う。
 
